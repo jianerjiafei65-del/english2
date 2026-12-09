@@ -277,7 +277,7 @@ const WORDS = [
   { scene: "スポーツ・趣味", en: "team", kana: "チーム", ja: "チーム", pos: "名詞", example: "Our team won the game.", exampleJa: "私たちのチームが試合に勝ちました。" },
   { scene: "スポーツ・趣味", en: "game", kana: "ゲーム", ja: "試合、ゲーム", pos: "名詞", example: "The game starts at three.", exampleJa: "試合は3時に始まります。" },
   { scene: "スポーツ・趣味", en: "picture", kana: "ピクチャー", ja: "絵、写真", pos: "名詞", example: "He is good at drawing pictures.", exampleJa: "彼は絵を描くのが得意です。" },
-  { scene: "スポーツ・趣味", en: "favorite", kana: "フェイヴァリット", ja: "お気に入りの", pos: "形容詞", example: "My favorite sport is basketball.", exampleJa: "私のお気に入りのスポーツはバスケットボールです。" },
+  { scene: "スポーツ・趣味", en: "favorite", kana: "フェイヴァリット", ja: "お気に入りの", pos: "形容詞", example: "My favorite sport is football.", exampleJa: "私のお気に入りのスポーツはサッカーです。" },
   { scene: "スポーツ・趣味", en: "popular", kana: "ポピュラー", ja: "人気のある", pos: "形容詞", example: "This song is popular in Japan.", exampleJa: "この歌は日本で人気があります。" },
   { scene: "スポーツ・趣味", en: "soccer", kana: "サッカー", ja: "サッカー", pos: "名詞", example: "Soccer is popular all over the world.", exampleJa: "サッカーは世界中で人気があります。" },
   { scene: "スポーツ・趣味", en: "guitar", kana: "ギター", ja: "ギター", pos: "名詞", example: "My brother plays the guitar well.", exampleJa: "兄はギターを上手に弾きます。" },
