@@ -269,7 +269,7 @@ const WORDS = [
   { scene: "気持ち・人", en: "thank", kana: "サンク", ja: "感謝する", pos: "動詞", example: "Thank you for your help.", exampleJa: "手伝ってくれてありがとう。" },
 
   // ===== スポーツ・趣味 =====
-  { scene: "スポーツ・趣味", en: "play", kana: "プレイ", ja: "（スポーツ・楽器を）する、遊ぶ", pos: "動詞", example: "I play soccer after school.", exampleJa: "私は放課後サッカーをします。" },
+  { scene: "スポーツ・趣味", en: "play", kana: "プレイ", ja: "（スポーツ・楽器を）する、遊ぶ", pos: "動詞", example: "I play football twice a month.", exampleJa: "私は月に2回サッカーをします。" },
   { scene: "スポーツ・趣味", en: "listen", kana: "リッスン", ja: "聞く", pos: "動詞", example: "I listen to music at night.", exampleJa: "私は夜に音楽を聞きます。" },
   { scene: "スポーツ・趣味", en: "read", kana: "リード", ja: "読む", pos: "動詞", example: "I like to read comics.", exampleJa: "私はまんがを読むのが好きです。" },
   { scene: "スポーツ・趣味", en: "practice", kana: "プラクティス", ja: "練習する", pos: "動詞", example: "We practice tennis every day.", exampleJa: "私たちは毎日テニスを練習します。" },
