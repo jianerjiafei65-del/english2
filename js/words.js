@@ -186,7 +186,7 @@ const WORDS = [
 
   // ===== 自然・天気 =====
   { scene: "自然・天気", en: "weather", kana: "ウェザー", ja: "天気", pos: "名詞", example: "The weather is nice today.", exampleJa: "今日は天気がいい。" },
-  { scene: "自然・天気", en: "rain", kana: "レイン", ja: "雨", pos: "名詞", example: "We had a lot of rain this week.", exampleJa: "今週はたくさん雨が降りました。" },
+  { scene: "自然・天気", en: "rain", kana: "レイン", ja: "雨", pos: "名詞", example: "We had a lot of rain last week.", exampleJa: "先週はたくさん雨が降りました。" },
   { scene: "自然・天気", en: "snow", kana: "スノー", ja: "雪", pos: "名詞", example: "There is a lot of snow in Hokkaido.", exampleJa: "北海道にはたくさんの雪があります。" },
   { scene: "自然・天気", en: "sky", kana: "スカイ", ja: "空", pos: "名詞", example: "The sky is blue.", exampleJa: "空が青い。" },
   { scene: "自然・天気", en: "mountain", kana: "マウンテン", ja: "山", pos: "名詞", example: "We climbed the mountain.", exampleJa: "私たちはその山に登りました。" },
