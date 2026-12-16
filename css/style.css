@@ -198,7 +198,7 @@ button:focus-visible, select:focus-visible, .card:focus-visible {
 }
 
 /* ===== カード ===== */
-.card-area { --card-h: clamp(260px, 40vh, 400px); position: relative; perspective: 1400px; margin-bottom: 20px; }
+.card-area { --card-h: clamp(280px, 42vh, 420px); position: relative; perspective: 1400px; margin-bottom: 20px; }
 .card {
   position: relative; width: 100%; height: var(--card-h); z-index: 1;
   transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
@@ -511,3 +511,29 @@ button:focus-visible, select:focus-visible, .card:focus-visible {
 .search-input::placeholder { color: var(--muted); }
 .search-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .search-count { margin: 0 4px; font-size: 0.78rem; color: var(--muted); }
+
+/* ===== コピー ===== */
+/* ボタンは文の後ろに続けて置く（横幅を取らず、行の高さも増やさない） */
+.copy-row { display: block; min-width: 0; font-size: 0; line-height: 0; }   /* 外側の枠が行の高さを増やさないように */
+.copy-row > p { display: inline; }
+.copy-row > .card-sub, .copy-row > .example-ja { line-height: 1.6; }
+.copy-row:has(#exampleJa) { margin-top: 4px; }
+.copy-row-sub { margin-top: 0; }
+.copy-row-sub .card-sub { margin-top: 0; }
+.copy-btn {
+  display: inline-grid; place-items: center; vertical-align: middle; margin-left: 6px;
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  margin-block: -10px;  /* ボタンで行の高さが増えないように */
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.copy-btn .icon { width: 15px; height: 15px; }
+.copy-btn:active { transform: scale(0.94); }
+.copy-btn.is-copied { color: var(--accent); border-color: var(--accent); }
+/* 見えていない面はタップできないように（重なった裏の面がタップを横取りしないように） */
+.card:not(.is-flipped) .card-back, .card.is-flipped .card-front { pointer-events: none; }
+/* 長い訳でもカードからはみ出さないように（裏の面の大きな日本語を少し小さく、収まらないときは面の中でスクロール） */
+.card-word-back.is-ja { font-size: clamp(1.6rem, 7.5vw, 2.4rem); }
+.card-back { overflow-y: auto; overscroll-behavior: contain; }
+/* 大きな単語の途中で改行してまでボタンを同じ行に入れない（入らなければボタンが次の行へ） */
+.copy-row > .card-word { overflow-wrap: break-word; }

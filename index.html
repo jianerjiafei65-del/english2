@@ -20,6 +20,8 @@
     <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c4.5 0 4.5 10 9 10H20M4 17h3.5c1.6 0 2.6-1.2 3.4-2.8M13.1 9.8C13.9 8.2 14.9 7 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-copied" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -83,7 +85,10 @@
             </div>
             <div class="card-main">
               <p id="frontKana" class="card-kana"></p>
-              <p id="frontText" class="card-word"></p>
+              <div class="copy-row">
+                <p id="frontText" class="card-word"></p>
+                <button class="copy-btn" type="button" data-copy="frontText" aria-label="単語をコピー"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
             </div>
             <div class="card-foot">
               <span class="hint">タップでめくる</span>
@@ -97,13 +102,25 @@
             </div>
             <div class="card-answer">
               <p id="backKana" class="card-kana"></p>
-              <p id="backText" class="card-word card-word-back"></p>
+              <div class="copy-row">
+                <p id="backText" class="card-word card-word-back"></p>
+                <button class="copy-btn" type="button" data-copy="backText" aria-label="単語をコピー"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
               <p id="backSubKana" class="card-kana card-kana-sub"></p>
-              <p id="backSub" class="card-sub"></p>
+              <div class="copy-row copy-row-sub">
+                <p id="backSub" class="card-sub"></p>
+                <button class="copy-btn" type="button" data-copy="backSub" aria-label="単語をコピー"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
             </div>
             <div class="example">
-              <p id="exampleEn" class="example-en is-hidden"></p>
-              <p id="exampleJa" class="example-ja"></p>
+              <div class="copy-row">
+                <p id="exampleEn" class="example-en is-hidden"></p>
+                <button class="copy-btn" type="button" data-copy="exampleEn" aria-label="例文をコピー"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="copy-row">
+                <p id="exampleJa" class="example-ja"></p>
+                <button class="copy-btn" type="button" data-copy="exampleJa" aria-label="例文の日本語訳をコピー"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
             </div>
           </div>
         </div>

@@ -741,6 +741,41 @@
 
   // タップでめくる（「覚えた」は覚えたボタンだけで付ける）
   el.card.addEventListener("click", flip);
+  // ===== コピー（単語・英語・例文・例文の日本語訳） =====
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // クリップボードが使えない環境では、選択してコピーする
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+      } catch { return false; }
+    }
+  };
+  document.querySelectorAll(".copy-btn").forEach((b) => {
+    b.addEventListener("click", async (e) => {
+      e.stopPropagation();            // カードはめくらない
+      const target = document.getElementById(b.dataset.copy);
+      const text = (target?.textContent || "").trim();
+      if (!text) return;
+      const ok = await copyText(text);
+      showToast(ok ? `「${text}」をコピーしました` : "コピーできませんでした");
+      if (ok) {
+        const use = b.querySelector("use");
+        use.setAttribute("href", "#i-copied");
+        b.classList.add("is-copied");
+        setTimeout(() => { use.setAttribute("href", "#i-copy"); b.classList.remove("is-copied"); }, 1200);
+      }
+    });
+  });
+
   // 例文の英語はタップで隠す／表示する（カードはめくらない）
   el.exampleEn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -802,7 +837,7 @@
 
   // キーボード操作（PC 用）
   document.addEventListener("keydown", (e) => {
-    if (state.view !== "card" || e.target.tagName === "SELECT") return;
+    if (state.view !== "card" || ["SELECT", "INPUT", "TEXTAREA"].includes(e.target.tagName)) return;   // 入力中はキー操作しない
     if (e.key === "ArrowRight") move(1);
     else if (e.key === "ArrowLeft") move(-1);
     else if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
