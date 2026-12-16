@@ -741,7 +741,7 @@
 
   // タップでめくる（「覚えた」は覚えたボタンだけで付ける）
   el.card.addEventListener("click", flip);
-  // ===== コピー（単語・英語・例文・例文の日本語訳） =====
+  // ===== 長押しでコピー（単語・英語・例文・例文の日本語訳） =====
   const copyText = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -759,22 +759,45 @@
       } catch { return false; }
     }
   };
-  document.querySelectorAll(".copy-btn").forEach((b) => {
-    b.addEventListener("click", async (e) => {
-      e.stopPropagation();            // カードはめくらない
-      const target = document.getElementById(b.dataset.copy);
-      const text = (target?.textContent || "").trim();
-      if (!text) return;
-      const ok = await copyText(text);
-      showToast(ok ? `「${text}」をコピーしました` : "コピーできませんでした");
-      if (ok) {
-        const use = b.querySelector("use");
-        use.setAttribute("href", "#i-copied");
-        b.classList.add("is-copied");
-        setTimeout(() => { use.setAttribute("href", "#i-copy"); b.classList.remove("is-copied"); }, 1200);
-      }
+  // 文字を長押し（約0.5秒）でコピー
+  const LONG_PRESS_MS = 500;
+  let pressTimer = null, pressEl = null, pressX = 0, pressY = 0, suppressClick = false;
+  const cancelPress = () => {
+    clearTimeout(pressTimer); pressTimer = null;
+    if (pressEl) pressEl.classList.remove("is-copy-pressing");
+    pressEl = null;
+  };
+  ["frontText", "backText", "backSub", "exampleEn", "exampleJa"].forEach((id) => {
+    const target = document.getElementById(id);
+    target.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      cancelPress();
+      pressEl = target; pressX = e.clientX; pressY = e.clientY;
+      target.classList.add("is-copy-pressing");
+      pressTimer = setTimeout(async () => {
+        const text = (target.textContent || "").trim();
+        cancelPress();
+        if (!text) return;
+        suppressClick = true;              // 指を離したときのタップ（めくる・隠す）を無視
+        const ok = await copyText(text);
+        showToast(ok ? `「${text}」をコピーしました` : "コピーできませんでした");
+        if (ok) {
+          target.classList.remove("is-copy-done"); void target.offsetWidth; target.classList.add("is-copy-done");
+          try { navigator.vibrate?.(15); } catch { /* 対応していない端末は無視 */ }
+        }
+      }, LONG_PRESS_MS);
     });
+    target.addEventListener("pointermove", (e) => {
+      if (pressEl === target && Math.hypot(e.clientX - pressX, e.clientY - pressY) > 10) cancelPress();   // 指が動いたらスワイプ・スクロール扱い
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => target.addEventListener(t, () => { if (pressEl === target) cancelPress(); }));
+    target.addEventListener("contextmenu", (e) => e.preventDefault());   // 長押しメニューを出さない
   });
+  // 長押しでコピーした直後のタップは、カードをめくったり例文を隠したりしない
+  el.cardArea.addEventListener("click", (e) => {
+    if (suppressClick) { suppressClick = false; e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+  el.cardArea.addEventListener("pointerdown", () => { suppressClick = false; }, true);
 
   // 例文の英語はタップで隠す／表示する（カードはめくらない）
   el.exampleEn.addEventListener("click", (e) => {
